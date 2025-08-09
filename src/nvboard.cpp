@@ -45,7 +45,7 @@ void nvboard_update() {
       last = now;
       cnt = cpf;
 
-      void read_event();
+    extern void read_event();
       read_event();
       update_components(main_renderer);
       if (need_redraw) {
@@ -63,6 +63,8 @@ void nvboard_init(int vga_clk_cycle) {
 
     main_window = SDL_CreateWindow("NVBoard " VERSION_STR, SDL_WINDOWPOS_CENTERED,
         SDL_WINDOWPOS_CENTERED, WINDOW_WIDTH, WINDOW_HEIGHT, SDL_WINDOW_SHOWN);
+
+/*printf("SDL_Init Error: %s\n", SDL_GetError());*/
     main_renderer = SDL_CreateRenderer(main_window, -1, 
     #ifdef VSYNC
         SDL_RENDERER_PRESENTVSYNC |
@@ -74,20 +76,28 @@ void nvboard_init(int vga_clk_cycle) {
     #endif
         0
     );
+assert(main_renderer != NULL);
     SDL_SetRenderDrawColor(main_renderer, 0xff, 0xff, 0xff, 0);
+assert(main_renderer != NULL);
     SDL_RenderFillRect(main_renderer, NULL);
+assert(main_renderer != NULL);
 
     for (int i = 0; i < NR_PINS; i ++) {
       if (pin_array[i].ptr == NULL) pin_array[i].ptr = &pin_array[i].data;
     }
 
-    void init_font(SDL_Renderer *renderer);
+assert(main_renderer != NULL);
+    extern void init_font(SDL_Renderer *renderer);
     init_font(main_renderer);
+assert(main_renderer != NULL);
     init_render(main_renderer);
+assert(main_renderer != NULL);
     init_components(main_renderer);
+assert(main_renderer != NULL);
     init_gui(main_renderer);
+assert(main_renderer != NULL);
 
-    void init_nvboard_timer();
+    extern void init_nvboard_timer();
     init_nvboard_timer();
 
     update_components(main_renderer);
